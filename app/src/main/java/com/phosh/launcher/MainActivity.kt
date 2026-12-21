@@ -476,8 +476,7 @@ class MainActivity : AppCompatActivity() {
 
         // Grid columns tile
         val cols = PrefsManager.getGridColumns(this)
-        toggleGridCols.text = "⊞
-Grille ${cols}×"
+        toggleGridCols.text = "⊞\nGrille ${cols}×"
         toggleGridCols.setBackgroundResource(if (cols == 3) R.drawable.bg_phosh_toggle_on else R.drawable.bg_phosh_toggle_off)
 
         // Brightness slider
@@ -499,9 +498,7 @@ Grille ${cols}×"
 
     private fun updateMuteTile(curVol: Int) {
         val isMuted = curVol == 0
-        toggleMute.text = if (isMuted) "🔇
-Muet" else "🔊
-Audio"
+        toggleMute.text = if (isMuted) "🔇\nMuet" else "🔊\nAudio"
         toggleMute.setBackgroundResource(if (!isMuted) R.drawable.bg_phosh_toggle_on else R.drawable.bg_phosh_toggle_off)
     }
 
