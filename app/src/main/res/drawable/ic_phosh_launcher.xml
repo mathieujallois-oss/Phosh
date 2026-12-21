@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Dark Adwaita rounded icon background -->
+    <path
+        android:fillColor="#1E1E1E"
+        android:pathData="M10,2 h28 a8,8 0 0,1 8,8 v28 a8,8 0 0,1 -8,8 h-28 a8,8 0 0,1 -8,-8 v-28 a8,8 0 0,1 8,-8 z" />
+    <!-- postmarketOS-inspired geometric triangle + GNOME blue accent -->
+    <path
+        android:fillColor="#009900"
+        android:pathData="M24,9 L39,35 L9,35 Z" />
+    <path
+        android:fillColor="#1E1E1E"
+        android:pathData="M24,17 L32,31 L16,31 Z" />
+    <path
+        android:fillColor="#3584E4"
+        android:pathData="M16,38 h16 a1.5,1.5 0 0,1 0,3 h-16 a1.5,1.5 0 0,1 0,-3 z" />
+</vector>

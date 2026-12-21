@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- GNOME Adwaita Dark / Phosh postmarketOS Palette -->
+    <color name="phosh_black">#000000</color>
+    <color name="phosh_bg">#181818</color>
+    <color name="phosh_panel_bg">#1E1E1E</color>
+    <color name="phosh_surface">#2A2A2A</color>
+    <color name="phosh_surface_elevated">#353535</color>
+    <color name="phosh_border">#404040</color>
+    <color name="phosh_blue">#3584E4</color>
+    <color name="phosh_blue_dark">#1C71D8</color>
+    <color name="phosh_text_primary">#FFFFFF</color>
+    <color name="phosh_text_secondary">#B5B5B5</color>
+    <color name="phosh_text_muted">#7E7E7E</color>
+    <color name="phosh_danger">#E01B24</color>
+    <color name="phosh_pmos_green">#009900</color>
+</resources>
