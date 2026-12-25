@@ -194,6 +194,14 @@ class MainActivity : AppCompatActivity() {
             override fun afterTextChanged(s: Editable?) {}
         })
 
+        etSearch.setOnEditorActionListener { _, _, _ ->
+            val raw = etSearch.text.toString().trim()
+            if (raw.startsWith(">")) {
+                runTerminalCommand(raw.drop(1).trim().lowercase())
+                etSearch.setText("")
+                true
+            } else false
+        }
         btnClearSearch.setOnClickListener {
             etSearch.setText("")
         }
@@ -216,6 +224,25 @@ class MainActivity : AppCompatActivity() {
                 rvApps.smoothScrollToPosition(0)
                 rvRecents.smoothScrollToPosition(0)
             }
+        }
+    }
+
+    // Recherche terminal geek : >wifi, >torche, >batterie, >parametres...
+    private fun runTerminalCommand(cmd: String) {
+        fun open(action: String) {
+            try { startActivity(Intent(action)) } catch (_: Exception) {}
+        }
+        when {
+            cmd.startsWith("wifi") -> open(Settings.ACTION_WIFI_SETTINGS)
+            cmd.startsWith("bluetooth") || cmd.startsWith("bt") ->
+                open(Settings.ACTION_BLUETOOTH_SETTINGS)
+            cmd.startsWith("batterie") -> open(Settings.ACTION_BATTERY_SAVER_SETTINGS)
+            cmd.startsWith("param") -> open(Settings.ACTION_SETTINGS)
+            cmd.startsWith("aide") || cmd.startsWith("help") ->
+                android.widget.Toast.makeText(this,
+                    ">wifi >bluetooth >batterie >parametres", android.widget.Toast.LENGTH_LONG).show()
+            else -> android.widget.Toast.makeText(this,
+                "Commande inconnue : >$cmd (essaie >aide)", android.widget.Toast.LENGTH_SHORT).show()
         }
     }
 
