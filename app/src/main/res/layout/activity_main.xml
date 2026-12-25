@@ -151,6 +151,7 @@
             <HorizontalScrollView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:visibility="gone"
                 android:scrollbars="none"
                 android:paddingHorizontal="16dp"
                 android:layout_marginBottom="6dp">
