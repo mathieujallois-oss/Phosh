@@ -409,6 +409,33 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    // Bulles favorites en haut de l'overview : icônes rondes, tap = lancer.
+    private fun renderBubbles() {
+        val row = findViewById<LinearLayout>(R.id.bubblesRow) ?: return
+        row.removeAllViews()
+        val favs = PrefsManager.getFavorites(this)
+        val apps = allApps.filter { favs.contains(it.uniqueKey()) }.take(8)
+        val d = resources.displayMetrics.density
+        for (app in apps) {
+            val bubble = android.widget.ImageView(this).apply {
+                layoutParams = LinearLayout.LayoutParams((62 * d).toInt(), (62 * d).toInt())
+                    .apply { marginEnd = (12 * d).toInt() }
+                setPadding((8 * d).toInt(), (8 * d).toInt(), (8 * d).toInt(), (8 * d).toInt())
+                background = android.graphics.drawable.GradientDrawable().apply {
+                    shape = android.graphics.drawable.GradientDrawable.OVAL
+                    setColor(0xFF303030.toInt())
+                    setStroke((1 * d).toInt(), 0xFF3584E4.toInt())
+                }
+                setImageDrawable(app.icon)
+                contentDescription = app.label
+                setOnClickListener { AppRepository.launchApp(this@MainActivity, app) }
+                setOnLongClickListener { showAppActionsDialog(app); true }
+            }
+            row.addView(bubble)
+        }
+        (row.parent as? View)?.visibility = if (apps.isEmpty()) View.GONE else View.VISIBLE
+    }
+
     private fun applyFilters() {
         val query = etSearch.text?.toString()?.trim() ?: ""
         val favs = PrefsManager.getFavorites(this)
@@ -428,6 +455,7 @@ class MainActivity : AppCompatActivity() {
         )
 
         appAdapter.update(filtered)
+        renderBubbles()
     }
 
     private fun showAppActionsDialog(app: AppItem) {
