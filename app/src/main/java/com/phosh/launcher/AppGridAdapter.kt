@@ -26,7 +26,7 @@ class AppGridAdapter(
 
     override fun onBindViewHolder(holder: VH, position: Int) {
         val app = items[position]
-        holder.icon.setImageDrawable(app.icon)
+        holder.icon.setImageDrawable(MaemoIcon.apply(holder.itemView.context, app.icon))
         holder.name.text = app.label
         holder.itemView.setOnClickListener { onClick(app) }
         holder.itemView.setOnLongClickListener {
