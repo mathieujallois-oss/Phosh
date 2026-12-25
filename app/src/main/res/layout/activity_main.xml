@@ -97,7 +97,7 @@
                 <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/rvRecents"
                     android:layout_width="match_parent"
-                    android:layout_height="172dp"
+                    android:layout_height="236dp"
                     android:clipToPadding="false"
                     android:paddingHorizontal="16dp" />
             </LinearLayout>

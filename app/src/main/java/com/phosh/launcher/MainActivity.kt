@@ -99,6 +99,20 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // Phosh a sa propre barre supérieure : masquer celle d'Android
+        // pour éviter la double barre d'état.
+        androidx.core.view.WindowCompat.setDecorFitsSystemWindows(window, false)
+        androidx.core.view.WindowInsetsControllerCompat(window, window.decorView).apply {
+            hide(androidx.core.view.WindowInsetsCompat.Type.statusBars())
+            systemBarsBehavior =
+                androidx.core.view.WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+        }
+        // Mise en page Phosh : grille 4 colonnes (une fois).
+        val uiPrefs = getSharedPreferences("phosh_ui", MODE_PRIVATE)
+        if (!uiPrefs.getBoolean("phosh_layout_v2", false)) {
+            PrefsManager.setGridColumns(this, 4)
+            uiPrefs.edit().putBoolean("phosh_layout_v2", true).apply()
+        }
         setContentView(R.layout.activity_main)
 
         bindViews()
